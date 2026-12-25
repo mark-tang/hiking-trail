@@ -15,7 +15,7 @@ Hand-coded responsive static landing page demo built with HTML & CSS.
 - Deployed on Netlify
 
 ## Live Demo
-[Live Demo](https://xxx.netlify.app)
+[Live Demo](https://hiking-trail.netlify.app)
 
 ## License
 MIT
