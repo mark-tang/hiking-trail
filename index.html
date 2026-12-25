@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mountain Hiking Guide | Trails & Gear Tips</title>
+  <meta name="description" content="Hand-coded static hiking guide website with trail recommendations, gear checklist and hiking FAQs.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      color: #222;
+      background-color: #f7f9f6;
+      line-height: 1.65;
+    }
+    .container {
+      width: min(93%, 1080px);
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(rgba(20, 60, 35, 0.75), rgba(20, 60, 35, 0.75)), url("");
+      background-color: #2c5c3f;
+      color: white;
+      padding: 5rem 0 3.5rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      margin-bottom: 0.8rem;
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    section {
+      padding: 3rem 0;
+    }
+    .section-heading {
+      text-align: center;
+      font-size: 1.7rem;
+      color: #204932;
+      margin-bottom: 2rem;
+    }
+    .trail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+    .trail-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .card-img-placeholder {
+      height: 170px;
+      background-color: #b8d7c7;
+    }
+    .card-content {
+      padding: 1.3rem;
+    }
+    .card-content h3 {
+      margin-bottom: 0.5rem;
+      color: #204932;
+    }
+    .tag {
+      display: inline-block;
+      background: #e8f4ee;
+      color: #2c704b;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin: 0 0.3rem 0.3rem 0;
+    }
+    .gear-list {
+      background: white;
+      padding: 1.6rem;
+      border-radius: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .gear-list li {
+      padding: 0.4rem 0;
+      list-style: none;
+      position: relative;
+      padding-left: 1.4rem;
+    }
+    .gear-list li::before {
+      content: "✓";
+      color: #2c704b;
+      position: absolute;
+      left: 0;
+    }
+    .faq-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      padding: 1.2rem 1.4rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .faq-item h4 {
+      color: #204932;
+      margin-bottom: 0.4rem;
+    }
+    footer {
+      background: #204932;
+      color: #dcece4;
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Mountain Hiking Guide</h1>
+      <p>Curated day trails, gear tips and practical advice for safe outdoor hiking trips.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2 class="section-heading">Recommended Trails</h2>
+      <div class="trail-grid">
+        <div class="trail-card">
+          <div class="card-img-placeholder"></div>
+          <div class="card-content">
+            <h3>Valley Stream Trail</h3>
+            <span class="tag">Easy</span>
+            <span class="tag">6 km</span>
+            <span class="tag">3 hours</span>
+            <p>Flat riverside path, good for beginners and casual walks.</p>
+          </div>
+        </div>
+        <div class="trail-card">
+          <div class="card-img-placeholder"></div>
+          <div class="card-content">
+            <h3>Hilltop Lookout Route</h3>
+            <span class="tag">Moderate</span>
+            <span class="tag">9 km</span>
+            <span class="tag">5 hours</span>
+            <p>Slow climb with great panoramic views at the summit.</p>
+          </div>
+        </div>
+        <div class="trail-card">
+          <div class="card-img-placeholder"></div>
+          <div class="card-content">
+            <h3>Forest Ridge Track</h3>
+            <span class="tag">Challenging</span>
+            <span class="tag">14 km</span>
+            <span class="tag">7 hours</span>
+            <p>Long alpine trail, only for experienced hikers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:white;">
+    <div class="container">
+      <h2 class="section-heading">Hiking Gear Checklist</h2>
+      <div class="gear-list">
+        <li>Comfortable hiking shoes with good grip</li>
+        <li>Enough drinking water and energy snacks</li>
+        <li>Lightweight rain jacket</li>
+        <li>Sun hat, sunscreen and sunglasses</li>
+        <li>Simple first-aid kit</li>
+        <li>Power bank and offline map</li>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <h4>Do I need to book these trails in advance?</h4>
+          <p>Most public day trails here are free and open, but some protected areas require permits.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What time should I start a day hike?</h4>
+          <p>Start early in the morning. This leaves enough daylight for returning safely.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How to avoid getting lost?</h4>
+          <p>Download offline maps before you go, and stick to marked official paths.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Static hiking guide website | Hand-coded & deployed on Netlify
+    </div>
+  </footer>
+</body>
+</html>
