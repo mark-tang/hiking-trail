@@ -1,5 +1,4 @@
 # Mountain Hiking Guide | Static Landing Page Demo
-
 Hand-coded responsive static landing page demo built with HTML & CSS.
 
 ## Features
@@ -16,7 +15,7 @@ Hand-coded responsive static landing page demo built with HTML & CSS.
 - Deployed on Netlify
 
 ## Live Demo
-[hiking-trail]
+[Live Demo](https://xxx.netlify.app)
 
 ## License
 MIT
