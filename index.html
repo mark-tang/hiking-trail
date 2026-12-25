@@ -6,195 +6,315 @@
   <title>Mountain Hiking Guide | Trails & Gear Tips</title>
   <meta name="description" content="Hand-coded static hiking guide website with trail recommendations, gear checklist and hiking FAQs.">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --green-900: #1f4d36;
+      --green-700: #2c6b48;
+      --green-100: #d7e4dc;
+      --green-50:  #f1f6f2;
+      --bg: #f7f9f6;
+      --ink: #1f2a24;
+      --ink-soft: #52615a;
+      --line: #e3ebe5;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(31, 77, 54, 0.08);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: system-ui, sans-serif;
-      color: #222;
-      background-color: #f7f9f6;
-      line-height: 1.65;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.7;
+      font-size: 15.5px;
     }
+
     .container {
-      width: min(93%, 1080px);
+      width: min(92%, 1080px);
       margin: 0 auto;
     }
+
+    /* ===== Hero ===== */
     header {
-      background: linear-gradient(rgba(20, 60, 35, 0.75), rgba(20, 60, 35, 0.75)), url("");
-      background-color: #2c5c3f;
-      color: white;
-      padding: 5rem 0 3.5rem;
+      background:
+        linear-gradient(135deg, rgba(31, 77, 54, 0.92), rgba(44, 107, 72, 0.82)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 14px);
+      color: #fff;
+      padding: 2.8rem 0 2.4rem;
       text-align: center;
     }
+
+    header .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
     header h1 {
-      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
       margin-bottom: 0.8rem;
     }
+
     header p {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       opacity: 0.92;
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
     }
-    section {
-      padding: 3rem 0;
-    }
+
+    /* ===== Sections ===== */
+    section { padding: 2.2rem 0; }
+
     .section-heading {
       text-align: center;
-      font-size: 1.7rem;
-      color: #204932;
-      margin-bottom: 2rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 0.5rem;
     }
+
+    .section-sub {
+      text-align: center;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 1.4rem;
+    }
+
+    /* ===== Trail cards ===== */
     .trail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
     }
+
     .trail-card {
-      background: white;
-      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card-img-placeholder {
-      height: 170px;
-      background-color: #b8d7c7;
+
+    .trail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(31, 77, 54, 0.14);
     }
-    .card-content {
-      padding: 1.3rem;
+
+    .card-image {
+      height: 150px;
+      background: linear-gradient(135deg, #a8cdb8, #6fa688);
+      position: relative;
+      overflow: hidden;
     }
+
+    .card-image::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 60%;
+      background:
+        linear-gradient(180deg, transparent, rgba(31, 77, 54, 0.35)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'%3E%3Cpath d='M0 100 L60 40 L110 80 L160 25 L220 70 L270 45 L300 100 Z' fill='rgba(255,255,255,0.18)'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+    }
+
+    .card-content { padding: 1.5rem; }
+
     .card-content h3 {
-      margin-bottom: 0.5rem;
-      color: #204932;
+      font-size: 1.15rem;
+      color: var(--green-900);
+      margin-bottom: 0.7rem;
     }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+
     .tag {
       display: inline-block;
-      background: #e8f4ee;
-      color: #2c704b;
+      background: var(--green-50);
+      color: var(--green-700);
       font-size: 0.82rem;
-      padding: 0.2rem 0.6rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin: 0 0.3rem 0.3rem 0;
+      border: 1px solid var(--green-100);
     }
+
+    .card-content p { color: var(--ink-soft); }
+
+    /* ===== Gear list ===== */
+    .gear-section { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
     .gear-list {
-      background: white;
-      padding: 1.6rem;
-      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
       max-width: 720px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem 1.6rem;
     }
+
     .gear-list li {
-      padding: 0.4rem 0;
       list-style: none;
       position: relative;
-      padding-left: 1.4rem;
+      padding-left: 1.6rem;
+      color: var(--ink);
     }
+
     .gear-list li::before {
       content: "✓";
-      color: #2c704b;
+      color: var(--green-700);
+      font-weight: 700;
       position: absolute;
       left: 0;
     }
+
+    /* ===== FAQ ===== */
     .faq-wrap {
       max-width: 720px;
       margin: 0 auto;
+      display: grid;
+      gap: 1rem;
     }
+
     .faq-item {
-      background: white;
-      padding: 1.2rem 1.4rem;
-      border-radius: 10px;
-      margin-bottom: 1rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
     }
+
     .faq-item h4 {
-      color: #204932;
+      color: var(--green-900);
       margin-bottom: 0.4rem;
+      font-size: 1.05rem;
     }
+
+    .faq-item p { color: var(--ink-soft); }
+
+    /* ===== Footer ===== */
     footer {
-      background: #204932;
+      background: var(--green-900);
       color: #dcece4;
       text-align: center;
       padding: 2rem 0;
       font-size: 0.9rem;
+    }
+
+    footer .demo-note {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: #a9c7b7;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 2.2rem 0 1.8rem; }
+      section { padding: 1.8rem 0; }
+      .gear-list { padding: 1.4rem; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container">
+      <span class="eyebrow">Outdoor Trail Guide</span>
       <h1>Mountain Hiking Guide</h1>
-      <p>Curated day trails, gear tips and practical advice for safe outdoor hiking trips.</p>
+      <p>Curated day trails, gear tips and practical advice for safe, enjoyable outdoor hiking trips.</p>
     </div>
   </header>
 
   <section>
     <div class="container">
       <h2 class="section-heading">Recommended Trails</h2>
+      <p class="section-sub">Three routes across different difficulty levels, so you can pick one that matches your fitness and time.</p>
       <div class="trail-grid">
         <div class="trail-card">
-          <div class="card-img-placeholder"></div>
+          <div class="card-image"></div>
           <div class="card-content">
             <h3>Valley Stream Trail</h3>
-            <span class="tag">Easy</span>
-            <span class="tag">6 km</span>
-            <span class="tag">3 hours</span>
-            <p>Flat riverside path, good for beginners and casual walks.</p>
+            <div class="tags">
+              <span class="tag">Easy</span>
+              <span class="tag">6 km</span>
+              <span class="tag">3 hours</span>
+            </div>
+            <p>Flat riverside path with gentle shade, good for beginners and casual family walks.</p>
           </div>
         </div>
         <div class="trail-card">
-          <div class="card-img-placeholder"></div>
+          <div class="card-image"></div>
           <div class="card-content">
             <h3>Hilltop Lookout Route</h3>
-            <span class="tag">Moderate</span>
-            <span class="tag">9 km</span>
-            <span class="tag">5 hours</span>
-            <p>Slow climb with great panoramic views at the summit.</p>
+            <div class="tags">
+              <span class="tag">Moderate</span>
+              <span class="tag">9 km</span>
+              <span class="tag">5 hours</span>
+            </div>
+            <p>A steady climb through woodland, ending at a panoramic viewpoint over the valley.</p>
           </div>
         </div>
         <div class="trail-card">
-          <div class="card-img-placeholder"></div>
+          <div class="card-image"></div>
           <div class="card-content">
             <h3>Forest Ridge Track</h3>
-            <span class="tag">Challenging</span>
-            <span class="tag">14 km</span>
-            <span class="tag">7 hours</span>
-            <p>Long alpine trail, only for experienced hikers.</p>
+            <div class="tags">
+              <span class="tag">Challenging</span>
+              <span class="tag">14 km</span>
+              <span class="tag">7 hours</span>
+            </div>
+            <p>Long alpine ridge trail, only recommended for experienced hikers with proper gear.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="background:white;">
+  <section class="gear-section">
     <div class="container">
       <h2 class="section-heading">Hiking Gear Checklist</h2>
-      <div class="gear-list">
+      <p class="section-sub">Pack these basics before you head out on any day hike.</p>
+      <ul class="gear-list">
         <li>Comfortable hiking shoes with good grip</li>
         <li>Enough drinking water and energy snacks</li>
-        <li>Lightweight rain jacket</li>
+        <li>Lightweight wind or rain jacket</li>
         <li>Sun hat, sunscreen and sunglasses</li>
         <li>Simple first-aid kit</li>
         <li>Power bank and offline map</li>
-      </div>
+      </ul>
     </div>
   </section>
 
   <section>
     <div class="container">
       <h2 class="section-heading">Frequently Asked Questions</h2>
+      <p class="section-sub">Quick answers to the questions first-time hikers ask most often.</p>
       <div class="faq-wrap">
         <div class="faq-item">
           <h4>Do I need to book these trails in advance?</h4>
-          <p>Most public day trails here are free and open, but some protected areas require permits.</p>
+          <p>Most public day trails are free and open, but some protected areas require a permit before entry.</p>
         </div>
         <div class="faq-item">
           <h4>What time should I start a day hike?</h4>
-          <p>Start early in the morning. This leaves enough daylight for returning safely.</p>
+          <p>Start early in the morning. This leaves enough daylight to finish the trail and return safely.</p>
         </div>
         <div class="faq-item">
-          <h4>How to avoid getting lost?</h4>
-          <p>Download offline maps before you go, and stick to marked official paths.</p>
+          <h4>How do I avoid getting lost?</h4>
+          <p>Download offline maps before you go, and stay on the marked official paths instead of taking shortcuts.</p>
         </div>
       </div>
     </div>
@@ -202,7 +322,8 @@
 
   <footer>
     <div class="container">
-      Static hiking guide website | Hand-coded & deployed on Netlify
+      <div>Static landing page demo · Hand-coded HTML &amp; CSS · Deployed on Netlify</div>
+      <div class="demo-note">This is a front-end demo project. All trails, distances and descriptions are fictional, created to showcase responsive static landing page design.</div>
     </div>
   </footer>
 </body>
